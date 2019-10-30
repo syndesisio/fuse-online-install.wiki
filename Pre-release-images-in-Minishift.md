@@ -10,7 +10,9 @@ docker login -u admin -p $(oc whoami -t) $(minishift openshift registry)
 ```
 
 
-## add insecure registries (requires clean setup)
+## Add insecure registries (requires clean setup)
+
+This step only needs to be done once.
 
 ```
 minishift delete

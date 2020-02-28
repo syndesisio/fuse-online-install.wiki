@@ -59,3 +59,11 @@ The operator `config.yaml` points to the final target location of operand images
                 <REGISTRY/PATH/NAME:TAG>
 ```
 
+## Importing the operator image
+
+It might be needed to import the operator image manually:
+
+```
+docker pull <REGISTRY/PATH/OPERATOR_IMAGE:TAG>
+docker tag <REGISTRY/PATH/OPERATOR_IMAGE:TAG> $(minishift openshift registry)/<PROJECT>/syndesis-operator:<VERSION>
+docker push $(minishift openshift registry)/<PROJECT>/syndesis-operator:<VERSION>

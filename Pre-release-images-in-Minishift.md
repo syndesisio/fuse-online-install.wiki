@@ -33,3 +33,28 @@ perl import_images.pl --registry 172.30.1.1:5000
 ```
 
 Once the images are imported, you can proceed with the regular setup
+
+## Overriding dokcer image location in pre-release operator builds
+The operator `config.yaml` points to the final target location of operand images (registry.redhat.io). If you want to test a pre-released operator image, you need to override the images using ENV vars on the operator deplyment config:
+
+```
+- name: SERVER_IMAGE
+              value: >-
+                                <REGISTRY/PATH/NAME:TAG>
+            - name: UI_IMAGE
+              value: >-
+                                <REGISTRY/PATH/NAME:TAG>
+            - name: META_IMAGE
+              value: >-
+                                <REGISTRY/PATH/NAME:TAG>
+            - name: S2I_IMAGE
+              value: >-
+                                <REGISTRY/PATH/NAME:TAG>
+            - name: PSQL_EXPORTER_IMAGE
+              value: >-
+                                <REGISTRY/PATH/NAME:TAG>
+            - name: DV_IMAGE
+              value: >-
+                <REGISTRY/PATH/NAME:TAG>
+```
+

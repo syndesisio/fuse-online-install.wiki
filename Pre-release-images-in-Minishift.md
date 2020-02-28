@@ -40,23 +40,23 @@ The operator `config.yaml` points to the final target location of operand images
 
 ```
 - name: SERVER_IMAGE
-              value: >-
-                                <REGISTRY/PATH/NAME:TAG>
-            - name: UI_IMAGE
-              value: >-
-                                <REGISTRY/PATH/NAME:TAG>
-            - name: META_IMAGE
-              value: >-
-                                <REGISTRY/PATH/NAME:TAG>
-            - name: S2I_IMAGE
-              value: >-
-                                <REGISTRY/PATH/NAME:TAG>
-            - name: PSQL_EXPORTER_IMAGE
-              value: >-
-                                <REGISTRY/PATH/NAME:TAG>
-            - name: DV_IMAGE
-              value: >-
-                <REGISTRY/PATH/NAME:TAG>
+  value: >-
+                    <REGISTRY/PATH/NAME:TAG>
+- name: UI_IMAGE
+  value: >-
+                    <REGISTRY/PATH/NAME:TAG>
+- name: META_IMAGE
+  value: >-
+                    <REGISTRY/PATH/NAME:TAG>
+- name: S2I_IMAGE
+  value: >-
+                    <REGISTRY/PATH/NAME:TAG>
+- name: PSQL_EXPORTER_IMAGE
+  value: >-
+                    <REGISTRY/PATH/NAME:TAG>
+- name: DV_IMAGE
+  value: >-
+                    <REGISTRY/PATH/NAME:TAG>
 ```
 
 ## Importing the operator image

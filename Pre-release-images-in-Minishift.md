@@ -29,12 +29,13 @@ minishift ssh -- docker info
 
 ```
 cd utils
-perl import_images.pl --registry 172.30.1.1:5000
+perl import_images.pl --registry $(minishift openshift registry) --repository <project name>
 ```
 
 Once the images are imported, you can proceed with the regular setup
 
-## Overriding dokcer image location in pre-release operator builds
+## Overriding image location in pre-release operator builds
+
 The operator `config.yaml` points to the final target location of operand images (registry.redhat.io). If you want to test a pre-released operator image, you need to override the images using ENV vars on the operator deplyment config:
 
 ```

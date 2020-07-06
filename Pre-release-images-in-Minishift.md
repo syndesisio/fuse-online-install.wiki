@@ -38,26 +38,24 @@ Once the images are imported, you can proceed with the regular setup
 
 The operator `config.yaml` points to the final target location of operand images (registry.redhat.io). If you want to test a pre-released operator image, you need to override the images using ENV vars on the operator deplyment config:
 
+Since 7.7:
+
 ```
-- name: SERVER_IMAGE
-  value: >-
-                    <REGISTRY/PATH/NAME:TAG>
-- name: UI_IMAGE
-  value: >-
-                    <REGISTRY/PATH/NAME:TAG>
-- name: META_IMAGE
-  value: >-
-                    <REGISTRY/PATH/NAME:TAG>
-- name: S2I_IMAGE
-  value: >-
-                    <REGISTRY/PATH/NAME:TAG>
-- name: PSQL_EXPORTER_IMAGE
-  value: >-
-                    <REGISTRY/PATH/NAME:TAG>
-- name: DV_IMAGE
-  value: >-
-                    <REGISTRY/PATH/NAME:TAG>
+- name: RELATED_IMAGE_SERVER
+  value: <REGISTRY/PATH/NAME:TAG>
+- name: RELATED_IMAGE_UI
+  value: <REGISTRY/PATH/NAME:TAG>
+- name: RELATED_IMAGE_META
+  value: <REGISTRY/PATH/NAME:TAG>
+- name: RELATED_IMAGE_S2I
+  value: <REGISTRY/PATH/NAME:TAG>
+- name: RELATED_IMAGE_PSQL_EXPORTER
+  value: <REGISTRY/PATH/NAME:TAG>
+- name: RELATED_IMAGE_DV
+  value: <REGISTRY/PATH/NAME:TAG>
 ```
+
+See also https://github.com/syndesisio/syndesis/blob/master/install/operator/pkg/syndesis/configuration/configuration.go#L635-L665
 
 ## Importing the operator image
 
